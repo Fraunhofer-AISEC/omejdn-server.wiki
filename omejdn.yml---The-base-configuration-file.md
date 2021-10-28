@@ -81,4 +81,4 @@ _Default: Not enabled_
 no_password_login: false
 ```
 
-Hide the password login when authorizing. Users may still use other Providers. _Default: true_
+Hide the password login when authorizing. Users may still use other Providers. _Default: false_
