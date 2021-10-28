@@ -76,3 +76,9 @@ Options for the User Selfservice API. Specified are:
 - `editable_attributes` A whitelist of attributes editable via the API.
 
 _Default: Not enabled_
+
+```
+no_password_login: false
+```
+
+Hide the password login when authorizing. Users may still use other Providers. _Default: true_
