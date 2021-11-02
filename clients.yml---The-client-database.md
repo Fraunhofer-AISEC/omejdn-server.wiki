@@ -29,7 +29,7 @@ A whitelist of scopes the client may request via the token and authorization end
 allowed_resources: [http://example.org]
 ```
 
-A whitelist of resources to request. Note: To access the Omejdn API and userinfo endpoints, the allowed resources should include the Omejdn hostname specified in `omejdn.yml` concatenated with `/api` and `/userinfo` respectively.
+**OPTIONAL** A whitelist of resources to request. Note: To access the Omejdn API and userinfo endpoints, the allowed resources should include the Omejdn hostname specified in `omejdn.yml` concatenated with `/api` and `/userinfo` respectively.
 If the default audience specified in `omejdn.yml` is not included, a client MUST explicitly request resources contained in this list.
 _Defaults to allow arbitrary resources_
 
@@ -38,6 +38,21 @@ redirect_uri: http://example.org
 ```
 
 The redirect URI for the client, must be specified to use the authorization endpoint.
+
+```
+attributes:
+  - key: omejdn
+  - value: admin
+```
+
+A list of attributes. Each attribute can have the following parameters:
+
+- `key` **REQUIRED** the parameter name
+- `value` a default value
+- `dynamic` set this to true to allow requesting a value in the claims parameter when requesting a token.
+
+Scopes of the form `a:b` may be granted for a client only if said client has an attribute with key `a` and value `b`,
+while scopes of the form `a` can be granted as long as an attribute with key `a` exists.
 
 ```
 import_certfile: path/to/cert
