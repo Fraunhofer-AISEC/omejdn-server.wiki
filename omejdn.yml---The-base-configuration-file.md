@@ -8,7 +8,37 @@
 host: http://localhost:4567
 ```
 
-**REQUIRED** The Omejdn host URI. Change this to your URI. _No default value_
+**REQUIRED** The Omejdn host. Change this to your hostname. _No default value_
+
+```
+path_prefix: /auth/v1
+```
+
+A path prefix. The Endpoints should be mounted under this path. _Default value: empty_
+
+```
+bind_to: 0.0.0.0
+```
+
+An IP address to bind to. _Default value: 0.0.0.0_
+
+```
+allow_origin: http://localhost:4200
+```
+
+A value for the Allow Origin Header. _Default value: '*'_
+
+```
+app_env: debug
+```
+
+Can take the following values:
+
+- `production` Do not output debug information
+- `debug` Be more verbose
+- `test` For testing purposes
+
+_Default value: debug_
 
 ```
 openid: true
